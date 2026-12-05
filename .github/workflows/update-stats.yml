@@ -2,7 +2,7 @@ name: Actualizar estadísticas ASCII
 
 on:
   schedule:
-    - cron: "17 6 * * *"   # todos los días, 06:17 UTC
+    - cron: "10 6 * * *"   # todos los días a las 00:10 de Ciudad de México (06:10 UTC)
   workflow_dispatch:
 
 permissions:
@@ -23,6 +23,7 @@ jobs:
       - name: Generar tarjeta de estadísticas
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TZ: America/Mexico_City   # la fecha "updated" usa tu zona horaria
         run: python scripts/generate.py --only stats
       - name: Commit
         run: |
